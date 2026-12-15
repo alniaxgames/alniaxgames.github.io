@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8e8">
+  <meta name="description" content="AlniaxGames is an independent game developer creating original, playful games. Discover FIND IT!, a color-difference challenge, and LEXIDART, a word-association dart game.">
+  <meta property="og:title" content="AlniaxGames — Independent Game Developer">
+  <meta property="og:description" content="Two playful challenges. One creative studio. Discover FIND IT! and LEXIDART by AlniaxGames.">
+  <meta property="og:type" content="website">
+  <title>AlniaxGames — Independent Game Developer</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900;1000&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fff8e8;
+      --cream-light: #fffdf7;
+      --peach: #ffe0cc;
+      --peach-deep: #ffd0ba;
+      --ink: #383366;
+      --ink-soft: #6f6a8b;
+      --coral: #ff6e61;
+      --coral-dark: #ee5e54;
+      --mint: #73d9b8;
+      --mint-light: #e2f7ef;
+      --sun: #ffcc4d;
+      --white: #fffefa;
+      --line: rgba(56, 51, 102, .10);
+      --shadow: 0 24px 70px rgba(77, 58, 87, .10);
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 8% 8%, rgba(255, 191, 171, .38), transparent 28rem),
+        radial-gradient(ellipse at 92% 16%, rgba(115, 217, 184, .20), transparent 30rem),
+        linear-gradient(180deg, var(--cream) 0%, #fffaf2 55%, var(--cream-light) 100%);
+      font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    .shell { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .site-header { position: sticky; top: 0; z-index: 30; background: rgba(255, 248, 232, .88); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(56, 51, 102, .07); }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex: 0 0 auto; text-decoration: none; }
+    .brand-icon { width: 45px; height: 45px; filter: drop-shadow(0 6px 10px rgba(56, 51, 102, .12)); }
+    .brand-name { font-size: 22px; font-weight: 1000; letter-spacing: -1.1px; line-height: 1; }
+    .brand-name span { color: var(--coral); }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a { color: var(--ink-soft); text-decoration: none; font-size: 14px; font-weight: 900; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--coral-dark); }
+    .nav-links .nav-contact { padding: 10px 18px; border-radius: 999px; color: white; background: var(--ink); box-shadow: 0 8px 18px rgba(56, 51, 102, .14); }
+    .nav-links .nav-contact:hover { color: white; background: var(--coral-dark); }
+
+    .hero { position: relative; padding: 78px 0 70px; isolation: isolate; }
+    .hero::before, .hero::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
+    .hero::before { width: 350px; height: 350px; left: -230px; top: 60px; background: rgba(255, 110, 97, .09); }
+    .hero::after { width: 290px; height: 290px; right: -185px; bottom: 10px; background: rgba(115, 217, 184, .18); }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 50px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border: 1px solid rgba(255, 110, 97, .22); border-radius: 999px; color: var(--coral-dark); background: rgba(255,255,255,.68); font-size: 11px; font-weight: 1000; letter-spacing: 2px; text-transform: uppercase; }
+    .eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(115,217,184,.18); }
+    h1 { max-width: 680px; margin: 22px 0 18px; font-size: clamp(48px, 6.3vw, 78px); line-height: .99; letter-spacing: -4.8px; font-weight: 1000; }
+    h1 .accent { color: var(--coral); }
+    .hero-copy { max-width: 555px; margin: 0; color: var(--ink-soft); font-size: 18px; line-height: 1.8; font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 29px; }
+    .button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 10px; padding: 0 22px; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 1000; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-3px); }
+    .button-primary { color: white; background: var(--coral); box-shadow: 0 12px 24px rgba(255,110,97,.25); }
+    .button-primary:hover { background: var(--coral-dark); box-shadow: 0 16px 28px rgba(255,110,97,.30); }
+    .button-secondary { color: var(--ink); background: rgba(255,255,255,.72); border: 1px solid var(--line); }
+    .button-secondary:hover { box-shadow: 0 10px 22px rgba(56,51,102,.08); }
+    .button svg { width: 17px; height: 17px; }
+    .hero-note { margin-top: 16px; color: #8b86a2; font-size: 12px; font-weight: 800; letter-spacing: .3px; }
+
+    .hero-art { position: relative; min-height: 390px; display: grid; place-items: center; }
+    .hero-orbit { position: absolute; width: min(380px, 92%); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255,224,204,.90), rgba(255,224,204,.48) 56%, rgba(255,224,204,0) 72%); }
+    .logo-card { position: relative; width: 230px; height: 230px; display: grid; place-items: center; border-radius: 60px; background: var(--white); box-shadow: 0 30px 70px rgba(91,65,82,.15), inset 0 0 0 1px rgba(56,51,102,.035); transform: rotate(-5deg); animation: float 5s ease-in-out infinite; }
+    .logo-card svg { width: 145px; height: 145px; }
+    .spark { position: absolute; width: 15px; height: 24px; border-radius: 7px; background: var(--sun); transform: rotate(28deg); }
+    .spark.one { top: 42px; right: 76px; }
+    .spark.two { top: 80px; right: 34px; width: 12px; height: 20px; transform: rotate(55deg); }
+    .spark.three { left: 48px; bottom: 65px; width: 12px; height: 12px; border-radius: 50%; background: var(--coral); }
+    .float-dot { position: absolute; border-radius: 50%; }
+    .float-dot.a { width: 16px; height: 16px; top: 57px; left: 45px; background: var(--mint); }
+    .float-dot.b { width: 13px; height: 13px; bottom: 58px; right: 45px; background: var(--coral); }
+    .float-dot.c { width: 11px; height: 11px; top: 135px; right: 2px; background: var(--sun); }
+    .art-caption { position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); color: var(--ink-soft); font-size: 11px; font-weight: 1000; letter-spacing: 3px; white-space: nowrap; }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-12px) rotate(-2deg); } }
+
+    .section { padding: 68px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    .section-kicker { color: var(--coral-dark); font-size: 11px; font-weight: 1000; letter-spacing: 2.5px; text-transform: uppercase; }
+    h2 { margin: 8px 0 0; font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -2px; font-weight: 1000; }
+    .section-intro { max-width: 450px; margin: 0 0 4px; color: var(--ink-soft); font-size: 15px; font-weight: 650; }
+    .games-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .game-card { position: relative; overflow: hidden; min-height: 490px; padding: 28px; border: 1px solid rgba(56,51,102,.08); border-radius: 30px; background: rgba(255,255,255,.76); box-shadow: var(--shadow); transition: transform .25s ease, box-shadow .25s ease; }
+    .game-card:hover { transform: translateY(-5px); box-shadow: 0 28px 68px rgba(104,77,83,.15); }
+    .game-card.findit { background: linear-gradient(145deg, #fffefa 0%, #fff1e9 100%); }
+    .game-card.lexidart { background: linear-gradient(145deg, #fffefa 0%, #edf9f3 100%); }
+    .game-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .game-label { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-soft); font-size: 10px; font-weight: 1000; letter-spacing: 1.7px; text-transform: uppercase; }
+    .game-label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); }
+    .lexidart .game-label::before { background: var(--mint); }
+    .game-no { color: rgba(56,51,102,.3); font-size: 12px; font-weight: 1000; letter-spacing: 1px; }
+    .game-card h3 { margin: 13px 0 8px; font-size: 31px; line-height: 1.2; letter-spacing: -.9px; font-weight: 1000; }
+    .game-description { max-width: 490px; margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.75; font-weight: 650; }
+    .game-art { position: relative; height: 177px; margin-top: 22px; overflow: hidden; display: flex; align-items: center; justify-content: center; border-radius: 22px; }
+    .findit-art { background: linear-gradient(135deg, #ffe6d8, #fff4e9); }
+    .tile-board { display: grid; grid-template-columns: repeat(6, 29px); gap: 9px; padding: 16px 19px; border: 1px solid rgba(255,255,255,.8); border-radius: 20px; background: rgba(255,255,255,.48); box-shadow: 0 12px 30px rgba(86,61,83,.07); transform: rotate(-4deg); }
+    .tile-board span { width: 29px; height: 29px; border-radius: 9px; background: var(--tile); box-shadow: inset 0 -3px 4px rgba(0,0,0,.07); }
+    .tile-board .odd { background: #70bca8; box-shadow: inset 0 -3px 4px rgba(0,0,0,.07), 0 0 0 3px rgba(255,255,255,.92), 0 0 0 6px rgba(255,110,97,.78); transform: scale(1.07); }
+    .game-art-note { position: absolute; right: 15px; bottom: 12px; padding: 5px 10px; border-radius: 999px; color: var(--ink); background: rgba(255,255,255,.8); font-size: 10px; font-weight: 1000; letter-spacing: .4px; }
+    .lexidart-art { background: linear-gradient(135deg, #e3f7ee, #f6fcf8); }
+    .dartboard { position: relative; width: 140px; height: 140px; display: grid; place-items: center; border: 8px solid white; border-radius: 50%; background: repeating-radial-gradient(circle, #fff 0 12px, #ff9180 13px 22px, #fff 23px 33px, #73d9b8 34px 44px); box-shadow: 0 13px 26px rgba(56,51,102,.14); }
+    .dartboard::before { content: ""; position: absolute; width: 17px; height: 17px; border: 4px solid white; border-radius: 50%; background: var(--sun); }
+    .dart { position: absolute; z-index: 2; left: calc(50% + 23px); top: calc(50% - 48px); width: 88px; height: 8px; border-radius: 20px; background: var(--ink); transform: rotate(-42deg); transform-origin: left center; box-shadow: 0 4px 7px rgba(56,51,102,.2); }
+    .dart::before { content: ""; position: absolute; left: -10px; top: -6px; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-right: 16px solid var(--coral); }
+    .dart::after { content: ""; position: absolute; right: -7px; top: -4px; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 11px solid var(--sun); }
+    .feature-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .feature { padding: 7px 11px; border: 1px solid rgba(56,51,102,.08); border-radius: 999px; color: var(--ink-soft); background: rgba(255,255,255,.72); font-size: 11px; font-weight: 900; }
+
+    .about-wrap { padding: 34px; border: 1px solid rgba(56,51,102,.07); border-radius: 30px; background: linear-gradient(115deg, rgba(255,224,204,.72), rgba(226,247,239,.82)); }
+    .about-grid { display: grid; grid-template-columns: .55fr 1.45fr; align-items: center; gap: 34px; }
+    .about-logo { min-height: 180px; display: grid; place-items: center; border-radius: 24px; background: rgba(255,255,255,.68); }
+    .about-logo svg { width: 105px; height: 105px; }
+    .about-copy p { max-width: 720px; margin: 13px 0 0; color: var(--ink-soft); font-size: 15px; font-weight: 650; }
+    .contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 21px; }
+    .contact-link { display: inline-flex; align-items: center; gap: 9px; color: var(--coral-dark); font-size: 14px; font-weight: 1000; text-decoration: none; }
+    .contact-link:hover { text-decoration: underline; }
+
+    footer { padding: 27px 0 34px; border-top: 1px solid rgba(56,51,102,.09); }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-note { color: var(--ink-soft); font-size: 12px; font-weight: 750; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a { color: var(--ink-soft); font-size: 12px; font-weight: 900; text-decoration: none; }
+    .footer-links a:hover { color: var(--coral-dark); }
+    .copyright { margin-top: 12px; color: rgba(111,106,139,.76); font-size: 11px; font-weight: 700; }
+    :focus-visible { outline: 3px solid rgba(255,110,97,.6); outline-offset: 3px; }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 12px; }
+      .hero-content { text-align: center; }
+      .hero-copy { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-art { min-height: 330px; }
+      .games-grid { gap: 16px; }
+      .game-card { padding: 23px; }
+      .about-grid { grid-template-columns: .65fr 1.35fr; }
+    }
+    @media (max-width: 620px) {
+      .shell { width: min(100% - 30px, var(--max)); }
+      .nav { min-height: 70px; flex-wrap: wrap; padding: 10px 0; }
+      .brand-icon { width: 38px; height: 38px; }
+      .brand-name { font-size: 19px; }
+      .nav-links { gap: 15px; }
+      .nav-links a { font-size: 12px; }
+      .nav-links .nav-contact { padding: 8px 12px; }
+      .hero { padding: 55px 0 46px; }
+      h1 { font-size: clamp(43px, 12vw, 60px); letter-spacing: -3px; }
+      .hero-copy { font-size: 16px; }
+      .hero-art { min-height: 285px; }
+      .logo-card { width: 184px; height: 184px; border-radius: 48px; }
+      .logo-card svg { width: 116px; height: 116px; }
+      .art-caption { bottom: -1px; }
+      .section { padding: 48px 0; }
+      .section-head { display: block; }
+      .section-intro { margin-top: 12px; }
+      .games-grid { grid-template-columns: 1fr; }
+      .game-card { min-height: 0; }
+      .game-art { height: 160px; }
+      .about-wrap { padding: 20px; }
+      .about-grid { grid-template-columns: 1fr; gap: 18px; }
+      .about-logo { min-height: 135px; }
+      .about-logo svg { width: 78px; height: 78px; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 390px) {
+      .nav { justify-content: center; }
+      .nav-links { width: 100%; justify-content: center; padding-bottom: 5px; }
+      .tile-board { grid-template-columns: repeat(6, 24px); gap: 7px; padding: 14px; }
+      .tile-board span { width: 24px; height: 24px; border-radius: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="AlniaxGames home">
+        <svg class="brand-icon" viewBox="0 0 100 100" role="img" aria-label="AlniaxGames logo">
+          <rect x="3" y="3" width="94" height="94" rx="27" fill="#fffefa"/>
+          <path d="M24 70 L45 25 Q50 15 56 27" fill="none" stroke="#ff6e61" stroke-width="15" stroke-linecap="round"/>
+          <path d="M56 27 L79 70" fill="none" stroke="#73d9b8" stroke-width="15" stroke-linecap="round"/>
+          <path d="M40 58 L65 58" fill="none" stroke="#ffcc4d" stroke-width="13" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">ALNIAX<span>GAMES</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#games">Our Games</a>
+        <a href="#about">About</a>
+        <a class="nav-contact" href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid shell">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Independent Game Developer</div>
+          <h1>Little ideas.<br><span class="accent">Big play.</span></h1>
+          <p class="hero-copy">Welcome to AlniaxGames. We create original games with playful ideas, colorful worlds, and challenges that make every round worth another try.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#games">Explore our games <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="button button-secondary" href="#about">Meet AlniaxGames</a>
+          </div>
+          <div class="hero-note">CREATIVE GAMES · DISTINCTIVE IDEAS · MADE TO PLAY</div>
+        </div>
+        <div class="hero-art" aria-label="AlniaxGames geometric A logo">
+          <div class="hero-orbit"></div>
+          <span class="spark one"></span><span class="spark two"></span><span class="spark three"></span>
+          <span class="float-dot a"></span><span class="float-dot b"></span><span class="float-dot c"></span>
+          <div class="logo-card">
+            <svg viewBox="0 0 180 180" role="img" aria-label="A mark in coral, mint and yellow">
+              <path d="M35 130 L76 42 Q88 18 101 45" fill="none" stroke="#ff6e61" stroke-width="27" stroke-linecap="round"/>
+              <path d="M101 45 L145 130" fill="none" stroke="#73d9b8" stroke-width="27" stroke-linecap="round"/>
+              <path d="M67 111 L118 111" fill="none" stroke="#ffcc4d" stroke-width="24" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="art-caption">IDEAS MADE PLAYABLE</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="games">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Made to be played</div>
+          <h2>Our Games</h2>
+        </div>
+        <p class="section-intro">Two different challenges, each built around a simple idea: notice the detail, make a connection, and enjoy the moment.</p>
+      </div>
+
+      <div class="games-grid">
+        <article class="game-card findit">
+          <div class="game-top"><span class="game-label">Color perception · Quick thinking</span><span class="game-no">01 / 02</span></div>
+          <h3>FIND IT!</h3>
+          <p class="game-description">Can you spot the square with the different shade? FIND IT! is a color-perception challenge: scan a grid of colorful tiles and tap the one that looks slightly different from the rest. Every correct pick earns a point and takes you into the next round. As you progress, the grid grows and the color difference becomes more subtle. Choose your difficulty, or enjoy Relax mode without a timer.</p>
+          <div class="game-art findit-art" role="img" aria-label="A grid of colorful tiles with one tile in a slightly different shade">
+            <div class="tile-board" aria-hidden="true">
+              <span style="--tile:#f08070"></span><span style="--tile:#f08070"></span><span style="--tile:#f08070"></span><span style="--tile:#f08070"></span><span style="--tile:#f08070"></span><span style="--tile:#f08070"></span>
+              <span style="--tile:#f08070"></span><span style="--tile:#f08070"></span><span style="--tile:#f08070"></span><span style="--tile:#f08070"></span><span style="--tile:#f08070"></span><span style="--tile:#f08070"></span>
+              <span style="--tile:#f08070"></span><span style="--tile:#f08070"></span><span style="--tile:#f08070"></span><span style="--tile:#f08070"></span><span class="odd"></span><span style="--tile:#f08070"></span>
+              <span style="--tile:#f08070"></span><span style="--tile:#f08070"></span><span style="--tile:#f08070"></span><span style="--tile:#f08070"></span><span style="--tile:#f08070"></span><span style="--tile:#f08070"></span>
+            </div>
+            <span class="game-art-note">Find the different shade</span>
+          </div>
+          <div class="feature-list"><span class="feature">Round-based scoring</span><span class="feature">Increasing challenge</span><span class="feature">Relax mode</span></div>
+        </article>
+
+        <article class="game-card lexidart">
+          <div class="game-top"><span class="game-label">Words · Meaning · Aim</span><span class="game-no">02 / 02</span></div>
+          <h3>LEXIDART</h3>
+          <p class="game-description">A word-association game with a dartboard twist. A target word appears on screen; enter a word that is close in meaning, then send your dart toward the board. The closer the meaning of your word, the closer your dart lands to the target. Think creatively, make word connections, and aim for the bullseye.</p>
+          <div class="game-art lexidart-art" role="img" aria-label="A colorful dartboard with a dart aimed at the center">
+            <div class="dartboard" aria-hidden="true"><span class="dart"></span></div>
+          </div>
+          <div class="feature-list"><span class="feature">Word association</span><span class="feature">Semantic challenge</span><span class="feature">Dartboard aiming</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="about">
+      <div class="about-wrap">
+        <div class="about-grid">
+          <div class="about-logo" aria-hidden="true">
+            <svg viewBox="0 0 180 180">
+              <path d="M35 130 L76 42 Q88 18 101 45" fill="none" stroke="#ff6e61" stroke-width="27" stroke-linecap="round"/>
+              <path d="M101 45 L145 130" fill="none" stroke="#73d9b8" stroke-width="27" stroke-linecap="round"/>
+              <path d="M67 111 L118 111" fill="none" stroke="#ffcc4d" stroke-width="24" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="about-copy">
+            <div class="section-kicker">About the developer</div>
+            <h2>Welcome to AlniaxGames.</h2>
+            <p>AlniaxGames is an independent game developer creating original, accessible, and memorable play experiences. From quick visual challenges to creative word games, each project starts with a clear idea and grows through thoughtful design and experimentation.</p>
+            <div class="contact-row" id="contact">
+              <a class="contact-link" href="mailto:alniaxgames@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11Z" stroke="currentColor" stroke-width="1.8"/><path d="m4 6 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> alniaxgames@gmail.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <div class="footer-row">
+        <a class="brand" href="#home" aria-label="Back to AlniaxGames home">
+          <svg class="brand-icon" viewBox="0 0 100 100" aria-hidden="true"><rect x="3" y="3" width="94" height="94" rx="27" fill="#fffefa"/><path d="M24 70 L45 25 Q50 15 56 27" fill="none" stroke="#ff6e61" stroke-width="15" stroke-linecap="round"/><path d="M56 27 L79 70" fill="none" stroke="#73d9b8" stroke-width="15" stroke-linecap="round"/><path d="M40 58 L65 58" fill="none" stroke="#ffcc4d" stroke-width="13" stroke-linecap="round"/></svg>
+          <span class="brand-name">ALNIAX<span>GAMES</span></span>
+        </a>
+        <div class="footer-links">
+          <a href="#games">Our Games</a>
+          <a href="#about">About</a>
+          <a href="https://sites.google.com/view/findit-alniaxgames/privacy-policy-find-it" target="_blank" rel="noopener noreferrer">FIND IT! Privacy Policy</a>
+          <a href="mailto:alniaxgames@gmail.com">Contact</a>
+        </div>
+      </div>
+      <div class="copyright">© <span id="year">2026</span> AlniaxGames. All rights reserved.</div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

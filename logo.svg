@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="120" viewBox="0 0 510 120" role="img" aria-labelledby="title desc">
+  <title id="title">AlniaxGames</title>
+  <desc id="desc">A geometric A mark in coral, mint and yellow followed by the AlniaxGames wordmark.</desc>
+  <rect x="3" y="3" width="114" height="114" rx="32" fill="#fffefa"/>
+  <path d="M29 82 55 27q7-15 17 3" fill="none" stroke="#ff6e61" stroke-width="17" stroke-linecap="round"/>
+  <path d="m72 30 28 52" fill="none" stroke="#73d9b8" stroke-width="17" stroke-linecap="round"/>
+  <path d="M48 69h32" fill="none" stroke="#ffcc4d" stroke-width="15" stroke-linecap="round"/>
+  <text x="139" y="78" fill="#383366" font-family="Nunito, Segoe UI, Arial, sans-serif" font-size="57" font-weight="900" letter-spacing="-2">ALNIAX</text>
+  <text x="333" y="78" fill="#ff6e61" font-family="Nunito, Segoe UI, Arial, sans-serif" font-size="57" font-weight="900" letter-spacing="-2">GAMES</text>
+</svg>
